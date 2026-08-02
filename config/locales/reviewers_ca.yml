@@ -1,0 +1,10 @@
+ca:
+  decidim:
+    foro_social:
+      admin:
+        amendment_taxonomy_reviewers:
+          create:
+            success: "Coordinadora del Pacte creada amb èxit"
+            error: "No s'ha pogut assignar la coordinadora del Pacte"
+          destroy:
+            success: "Coordinadora del Pacte eliminada amb èxit"

@@ -1,0 +1,28 @@
+# Artefactos de editor -- no se comparten entre desarrolladores
+.vscode/
+.ruby-lsp/
+.idea/
+*.swp
+
+# Bundler
+/.bundle/
+/vendor/bundle/
+
+# La dummy app de test de Decidim se regenera con `bundle exec rake` --
+# no tiene sentido versionarla, es contenido generado.
+/spec/decidim_dummy_app/
+
+# Artefactos de test/desarrollo habituales
+/tmp/
+/log/
+/coverage/
+.byebug_history
+*.gem
+
+# Gemfile.lock: en un gem de librería (a diferencia de una app) no se
+# versiona -- cada consumidor del gem resuelve sus propias versiones. La
+# excepción sería si quisieras fijar exactamente qué versiones usa tu CI,
+# pero no es la convención en los módulos de Decidim.
+/Gemfile.lock
+
+.DS_Store

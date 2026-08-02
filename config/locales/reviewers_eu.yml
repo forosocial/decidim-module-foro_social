@@ -1,0 +1,10 @@
+eu:
+  decidim:
+    foro_social:
+      admin:
+        amendment_taxonomy_reviewers:
+          create:
+            success: "Itunaren koordinatzailea ondo sortu da"
+            error: "Ezin izan da itunaren koordinatzailea esleitu"
+          destroy:
+            success: "Itunaren koordinatzailea ondo ezabatu da"

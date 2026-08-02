@@ -1,0 +1,10 @@
+en:
+  decidim:
+    foro_social:
+      admin:
+        amendment_taxonomy_reviewers:
+          create:
+            success: "Pact coordinator created successfully"
+            error: "The pact coordinator could not be assigned"
+          destroy:
+            success: "Pact coordinator removed successfully"

@@ -1,0 +1,67 @@
+# frozen_string_literal: true
+
+# ---------------------------------------------------------------------------
+# GENERADO AUTOMÁTICAMENTE por:
+#   bin/rails generate decidim:foro_social:install
+#
+# No lo edites a mano. Si necesitas regenerar los checksums (por ejemplo,
+# tras actualizar decidim-core deliberadamente y confirmar que los
+# overrides en el gem decidim-foro_social siguen siendo correctos), vuelve
+# a correr el generador -- sobrescribirá este archivo con los checksums
+# actuales.
+#
+# QUÉ VIGILA
+#
+# decidim-foro_social sobrescribe, vía Module#prepend, dos métodos de
+# decidim-core relacionados con la revisión de enmiendas por coordinador de
+# taxonomía (ver lib/decidim/foro_social/engine.rb en el gem):
+#
+#   - Decidim::Permissions#amend_action?
+#     (app/permissions/decidim/permissions.rb) -- protege el endpoint real
+#     de aceptar/rechazar una enmienda.
+#   - Decidim::AmendmentsHelper#allowed_to_accept_and_reject?
+#     (app/helpers/decidim/amendments_helper.rb) -- decide si la vista
+#     pinta los botones Aceptar/Rechazar (no consulta el sistema de
+#     permisos, así que necesita su propio override independiente del de
+#     arriba).
+#
+# Ambos overrides reimplementan el método completo (no usan `super`), así
+# que cualquier cambio futuro de decidim-core en estos dos métodos podría
+# invalidar silenciosamente nuestra lógica de coordinadores por taxonomía.
+# Este spec falla en cuanto el contenido de cualquiera de los dos archivos
+# cambie respecto al momento en que se generó -- es la señal de alarma
+# para revisar los overrides ANTES de terminar una actualización de
+# decidim-core.
+# ---------------------------------------------------------------------------
+
+require "digest"
+
+RSpec.describe "Decidim::ForoSocial overrides checksums" do
+  guarded_files = {
+    "decidim-core/app/permissions/decidim/permissions.rb" => {
+      path: "<%= permissions_file_path %>",
+      expected_md5: "<%= permissions_md5 %>",
+      overridden_by: "Decidim::ForoSocial::Engine::AmendmentTaxonomyReviewerPermissions#amend_action?"
+    },
+    "decidim-core/app/helpers/decidim/amendments_helper.rb" => {
+      path: "<%= amendments_helper_file_path %>",
+      expected_md5: "<%= amendments_helper_md5 %>",
+      overridden_by: "Decidim::ForoSocial::Engine::AmendmentTaxonomyReviewerHelperPermissions#allowed_to_accept_and_reject?"
+    }
+  }
+
+  guarded_files.each do |label, data|
+    it "#{label} no ha cambiado desde que se generó este guard" do
+      actual_md5 = Digest::MD5.file(data[:path]).hexdigest
+
+      failure_message = "El archivo #{data[:path]} ha cambiado respecto al checksum registrado.\n" \
+                         "Esto normalmente significa que una actualización de decidim-core modificó\n" \
+                         "el método sobrescrito por #{data[:overridden_by]}.\n" \
+                         "Revisa ese override en el gem decidim-foro_social antes de continuar,\n" \
+                         "y vuelve a generar este spec con `rails generate decidim:foro_social:install`\n" \
+                         "una vez confirmado que el override sigue siendo correcto."
+
+      expect(actual_md5).to eq(data[:expected_md5]), failure_message
+    end
+  end
+end

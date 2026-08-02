@@ -1,0 +1,36 @@
+<% content_for(:title) { "Coordinadores de revisión de enmiendas" } %>
+
+<div class="item_show">
+  <div class="item_show__header">
+    <h2 class="item_show__header-title">Coordinadores de revisión de enmiendas por Pacto (taxonomía)</h2>
+    <%= link_to "Asignar coordinador", new_amendment_taxonomy_reviewer_path, class: "button tiny button--title" %>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card__content">
+    <table class="table-list">
+      <thead>
+        <tr>
+          <th>Taxonomía (Pacto)</th>
+          <th>Coordinador/a</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @reviewers.each do |reviewer| %>
+          <tr>
+            <td><%= translated_attribute(reviewer.taxonomy.name) %></td>
+            <td><%= reviewer.user.name %> (<%= reviewer.user.email %>)</td>
+            <td class="table-list__actions">
+              <%= link_to "Quitar",
+                          amendment_taxonomy_reviewer_path(reviewer),
+                          method: :delete,
+                          data: { confirm: "¿Quitar a #{reviewer.user.name} como coordinador de #{translated_attribute(reviewer.taxonomy.name)}?" } %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

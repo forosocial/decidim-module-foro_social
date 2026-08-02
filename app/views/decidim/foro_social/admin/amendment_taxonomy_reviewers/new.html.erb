@@ -1,0 +1,35 @@
+<% content_for(:title) { "Asignar coordinador" } %>
+
+<div class="card">
+  <div class="card__content">
+    <%= form_for @reviewer, url: amendment_taxonomy_reviewers_path, as: :amendment_taxonomy_reviewer do |f| %>
+      <% if @reviewer.errors.any? %>
+        <div class="callout alert">
+          <ul>
+            <% @reviewer.errors.full_messages.each do |msg| %>
+              <li><%= msg %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="field">
+        <%= f.label :decidim_taxonomy_id, "Taxonomía (Pacto)" %>
+        <%= f.collection_select :decidim_taxonomy_id, @taxonomies, :id,
+                                ->(t) { translated_attribute(t.name) },
+                                { include_blank: true } %>
+      </div>
+
+      <div class="field">
+        <%= f.label :decidim_user_id, "Usuario coordinador" %>
+        <%= f.collection_select :decidim_user_id, @users, :id,
+                                ->(u) { "#{u.name} (#{u.email})" },
+                                { include_blank: true } %>
+      </div>
+
+      <div class="button--double">
+        <%= f.submit "Asignar", class: "button expanded" %>
+      </div>
+    <% end %>
+  </div>
+</div>

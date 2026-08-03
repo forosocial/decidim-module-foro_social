@@ -2,6 +2,14 @@
 
 module Decidim
   module ForoSocial
+    # Se define explícitamente (aunque vacío) porque `isolate_namespace`
+    # necesita que el módulo YA exista como constante en el momento de
+    # llamarlo -- a diferencia del resto de este namespace, que aparece
+    # implícitamente por el anidamiento en app/controllers/.../admin/...,
+    # ese archivo todavía no se ha autocargado en este punto del arranque.
+    module Admin
+    end
+
     # Engine de administración: panel para asignar/quitar coordinadores de
     # revisión de enmiendas por taxonomía. Se monta aparte del engine
     # principal (y aparte del admin engine de Decidim) porque las
@@ -13,8 +21,8 @@ module Decidim
     # permiso transversal (aceptar/rechazar enmiendas de cualquier
     # espacio), por lo que no se delega su gestión a roles de espacio.
     #
-    # Hay que montarlo explícitamente en la app anfitriona:
-    #   mount Decidim::ForoSocial::AdminEngine, at: "/admin/forosocial"
+    # Se automonta -- ver el initializer "decidim_foro_social_admin.mount_routes"
+    # más abajo, no hace falta tocar el routes.rb de la app anfitriona.
     class AdminEngine < ::Rails::Engine
       isolate_namespace Decidim::ForoSocial::Admin
 

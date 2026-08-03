@@ -11,7 +11,7 @@ module Decidim
         def index
           @reviewers = Decidim::ForoSocial::AmendmentTaxonomyReviewer
                        .joins(:taxonomy, :user)
-                       .where(decidim_taxonomies: { organization_id: current_organization.id })
+                       .where(decidim_taxonomies: { decidim_organization_id: current_organization.id })
                        .order("decidim_taxonomies.id, decidim_users.name")
         end
 
@@ -38,7 +38,7 @@ module Decidim
         def destroy
           reviewer = Decidim::ForoSocial::AmendmentTaxonomyReviewer
                      .joins(:taxonomy)
-                     .where(decidim_taxonomies: { organization_id: current_organization.id })
+                     .where(decidim_taxonomies: { decidim_organization_id: current_organization.id })
                      .find(params[:id])
           reviewer.destroy!
 

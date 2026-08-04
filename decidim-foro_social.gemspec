@@ -14,9 +14,9 @@ Gem::Specification.new do |s|
 
   s.name = "decidim-foro_social"
   s.summary = "Customizaciones específicas de Foro Social para Decidim"
-  s.description = "Añade el sistema de coordinadores de revisión de enmiendas por taxonomía " \
+  s.description = "Añade el sistema de coordinadoras de revisión de enmiendas por taxonomía " \
                    "(Pactos/Conflictos/Propuestas), sustituyendo al autor original cuando hay " \
-                   "un coordinador asignado a la taxonomía de la propuesta."
+                   "una coordinadora asignada a la taxonomía de la propuesta."
 
   s.files = Dir[
     "{app,config,lib,db}/**/*",

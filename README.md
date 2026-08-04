@@ -4,13 +4,13 @@ Customizaciones específicas de Foro Social para Decidim 0.31.4.
 
 ## Contenido actual
 
-Sistema de coordinadores de revisión de enmiendas por taxonomía: permite
-asignar, por taxonomía (p.ej. cada Pacto), un usuario coordinador que
-sustituye al autor original de la propuesta como responsable de aceptar o
-rechazar enmiendas sobre las propuestas taxonomizadas con ella -- tanto
-propuestas oficiales (Pactos/Conflictos) como propuestas ciudadanas
-(futuro componente "Propuestas"). El admin de instancia conserva acceso en
-todo caso.
+Sistema de coordinadoras de revisión de enmiendas o propuestas por taxonomía: permite asignar, por taxonomía (p.e. cada Pacto), una usuaria coordinadora que
+sustituye al autor original de la propuesta como responsable de aceptar o rechazar enmiendas sobre las propuestas del Pacto que coordina. Tiene validez tanto en 
+propuestas oficiales (Pactos/Conflictos) como propuestas ciudadanas("Propuestas") sustituyendo a la creadora de la misma para estas dos tareas. Sin embargo, las administradoras de la instancia conservan todos los permisos.
+
+Si no está definida una coordinadora para una determinada taxonomía, el comportamiento es el originalmente definido por Decidim: sólo los creadores de la propuesta pueden aprobar o rechazar las enmiendas y propuestas.
+
+El controlador $(bundle show decidim-foro_social)/app/controllers/decidim/foro_social/admin/amendment_taxonomy_reviewers_controller.rb incluye un filtrado por parent_id del conjunto de taxonomías definido en el array `parent_taxonomies`: para el Foro Social ** sólo pueden seleccionarse Pactos**, sin embargo modificando el array puede particularizarse.
 
 ## Instalación en la app anfitriona
 
@@ -37,7 +37,7 @@ todo caso.
    Las rutas de administración (`/admin/forosocial/amendment_taxonomy_reviewers`)
    se montan solas -- no hace falta tocar `config/routes.rb`.
 
-4. Generar el guard de checksums MD5 para los dos archivos de decidim-core
+4. Generar el guardian de checksums MD5 para los dos archivos de decidim-core
    que este gem sobrescribe vía `prepend`:
 
    ```bash
@@ -64,14 +64,27 @@ bin/rails db:rollback:migration STEP=... # o una migración de bajada explícita
 
 ## Panel de administración
 
-`/admin/forosocial/amendment_taxonomy_reviewers` -- restringido a
-administradores de instancia.
+Restringido a las administradoras de instancia, disponemos de un nuevo botón de acción en la barra vertical:
+<p align="left">
+  <img src="images/boton_barra_lateral.png" alt="Botón en barra vertical" width="80">
+</p>
+
+Al pulsarlo accedemos al panel de cooordinadoras:
+<p align="left">
+  <img src="images/index.png" alt="Panel de coordinadoras" width="800">
+</p>
+
+Pulsando en el botón "Asignar coordinadora" accedemos al formulario para añadir coordinadora para cada Pacto:
+<p align="left">
+  <img src="images/new.png" alt="Formulario" width="800">
+</p>
 
 ## Tests
 
-Este gem tiene su propia suite de specs, aislada de la app anfitriona, con
+Esta gem tiene su propia suite de specs, aislada de la app anfitriona, con
 su propia dummy app de Decidim:
 
 ```bash
+bin/rails db:environment:set RAILS_ENV=test
 bundle exec rake  # genera la dummy app la primera vez, y corre los specs
 ```

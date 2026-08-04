@@ -10,7 +10,7 @@ module Decidim
     module Admin
     end
 
-    # Engine de administración: panel para asignar/quitar coordinadores de
+    # Engine de administración: panel para asignar/quitar coordinadoras de
     # revisión de enmiendas por taxonomía. Se monta aparte del engine
     # principal (y aparte del admin engine de Decidim) porque las
     # taxonomías son de organización, no de un espacio participativo
@@ -47,7 +47,7 @@ module Decidim
       initializer "decidim_foro_social_admin.admin_menu" do
         Decidim.menu :admin_menu do |menu|
           menu.add_item :forosocial_amendment_taxonomy_reviewers,
-                         I18n.t("menu.amendment_taxonomy_reviewers", scope: "decidim.foro_social.admin", default: "Coordinadores de enmiendas"),
+                         I18n.t("menu.amendment_taxonomy_reviewers", scope: "decidim.foro_social.admin", default: "Coordinadoras de enmiendas"),
                          Decidim::ForoSocial::AdminEngine.routes.url_helpers.root_path,
                          icon_name: "shield-check-line",
                          position: 8.7,
@@ -56,7 +56,7 @@ module Decidim
       end
 
       def load_seed
-        # No hay datos semilla propios: las asignaciones de coordinador se
+        # No hay datos semilla propios: las asignaciones de coordinadora se
         # gestionan a mano desde el panel de administración.
       end
     end

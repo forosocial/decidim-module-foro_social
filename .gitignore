@@ -3,6 +3,7 @@
 .ruby-lsp/
 .idea/
 *.swp
+*.gz
 
 # Bundler
 /.bundle/

@@ -13,7 +13,7 @@
 # QUÉ VIGILA
 #
 # decidim-foro_social sobrescribe, vía Module#prepend, dos métodos de
-# decidim-core relacionados con la revisión de enmiendas por coordinador de
+# decidim-core relacionados con la revisión de enmiendas por coordinadora de
 # taxonomía (ver lib/decidim/foro_social/engine.rb en el gem):
 #
 #   - Decidim::Permissions#amend_action?
@@ -27,7 +27,7 @@
 #
 # Ambos overrides reimplementan el método completo (no usan `super`), así
 # que cualquier cambio futuro de decidim-core en estos dos métodos podría
-# invalidar silenciosamente nuestra lógica de coordinadores por taxonomía.
+# invalidar silenciosamente nuestra lógica de coordinadoras por taxonomía.
 # Este spec falla en cuanto el contenido de cualquiera de los dos archivos
 # cambie respecto al momento en que se generó -- es la señal de alarma
 # para revisar los overrides ANTES de terminar una actualización de

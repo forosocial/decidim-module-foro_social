@@ -1,4 +1,10 @@
-<% content_for(:title) { "Asignar coordinador" } %>
+<% content_for(:title) { "Asignar coordinadora" } %>
+
+<div class="item_show">
+  <div class="item_show__header">
+    <h2 class="item_show__header-title">Asignación de nueva coordinadora</h2>
+  </div>
+</div>
 
 <div class="card">
   <div class="card__content">
@@ -15,19 +21,34 @@
 
       <div class="field">
         <%= f.label :decidim_taxonomy_id, "Taxonomía (Pacto)" %>
-        <%= f.collection_select :decidim_taxonomy_id, @taxonomies, :id,
-                                ->(t) { translated_attribute(t.name) },
-                                { include_blank: true } %>
+        <br>
+        
+        <%= collection_select(
+                :amendment_taxonomy_reviewer,
+                :decidim_taxonomy_id,
+                @taxonomies,
+                :id,
+                ->(t) { translated_attribute(t.name) },
+                { include_blank: true }
+              ) 
+              %>
       </div>
-
+      <br>
       <div class="field">
-        <%= f.label :decidim_user_id, "Usuario coordinador" %>
-        <%= f.collection_select :decidim_user_id, @users, :id,
-                                ->(u) { "#{u.name} (#{u.email})" },
-                                { include_blank: true } %>
+        <%= f.label :decidim_user_id, "Usuaria coordinadora" %>
+        <br>
+        <%= collection_select(
+            :amendment_taxonomy_reviewer,
+            :decidim_user_id,
+            @users,
+            :id,
+            ->(u) { "#{u.name} (#{u.email})" },
+            { include_blank: true }
+          )
+        %>
       </div>
-
-      <div class="button--double">
+      <br>
+      <div class="button button__sm button__secondary">
         <%= f.submit "Asignar", class: "button expanded" %>
       </div>
     <% end %>
